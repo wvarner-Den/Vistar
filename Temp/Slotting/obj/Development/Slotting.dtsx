@@ -1,0 +1,2645 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="9/26/2024 1:13:39 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="HQ-9H8GVH3TL"
+  DTS:CreatorName="PERFORMANCE\bredunn"
+  DTS:DTSID="{F6239197-94F9-4D53-ADF6-76BCBD2AA4AB}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Slotting"
+  DTS:PackageType="5"
+  DTS:VersionBuild="61"
+  DTS:VersionGUID="{86CA89D0-3269-46EF-88ED-3D87A74F3724}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[AZEVIHJMSQLWU02.AAD]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{C735B57B-B40D-4C67-B1C5-CE40EDF67C6A}"
+      DTS:ObjectName="AZEVIHJMSQLWU02.AAD">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=AZEVIHJMSQLWP03;Initial Catalog=AAD;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Package-{C735B57B-B40D-4C67-B1C5-CE40EDF67C6A}AZEVIHJMSQLWU02.AAD;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[AZVIHJMSQLWD01.AAD]"
+      DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{F14CE224-9BEB-46CB-9832-B528D9326E5B}"
+      DTS:ObjectName="AZVIHJMSQLWD01.AAD">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=AZEVIHJMSQLWP03;Initial Catalog=AAD;Integrated Security=True;Application Name=SSIS-Package-{F14CE224-9BEB-46CB-9832-B528D9326E5B}AZVIHJMSQLWD01.AAD;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{0E8C16F1-C357-4697-94A4-B4B6AFCDD767}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="debug">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{0AC4B505-7377-4D4D-B021-169B0A76918C}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="delete_fwd">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{3D311E64-4F78-481E-9A9D-F1F5FE484F5D}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="username">
+      <DTS:VariableValue
+        DTS:DataType="8">VTRBRETT</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{9D8A78DC-F8DC-4234-8237-E9D6CD9CE54A}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="wh_id">
+      <DTS:VariableValue
+        DTS:DataType="8">TX</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Change Table to get Data inserted"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{C360F9E2-AF66-47FB-9BFF-09BEEC85C696}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Change Table to get Data inserted"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C735B57B-B40D-4C67-B1C5-CE40EDF67C6A}"
+          SQLTask:SqlStatementSource="ALTER TABLE [dbo].[t_ssis_item_slotting]&#xA;ALTER COLUMN [hi] NVARCHAR(255) NULL&#xA;GO&#xA;ALTER TABLE [dbo].[t_ssis_item_slotting]&#xA;ALTER COLUMN [ti] NVARCHAR(255) NULL&#xA;GO&#xA;ALTER TABLE [dbo].[t_ssis_item_slotting]&#xA;ALTER COLUMN [forward_min] NVARCHAR(255) NULL&#xA;GO&#xA;ALTER TABLE [dbo].[t_ssis_item_slotting]&#xA;ALTER COLUMN [forward_max] NVARCHAR(255) NULL&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Clear Working Tables"
+      DTS:CreationName="Microsoft.DbMaintenanceTSQLExecuteTask"
+      DTS:Description="Execute T-SQL Statement Task"
+      DTS:DTSID="{C1CC97FA-D74F-4BB5-B762-87ADF80B5446}"
+      DTS:ExecutableType="Microsoft.DbMaintenanceTSQLExecuteTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Clear Working Tables"
+      DTS:TaskContact="Execute T-SQL Statement Task; Microsoft Corporation; Microsoft SQL Server v9; © 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{F14CE224-9BEB-46CB-9832-B528D9326E5B}"
+          SQLTask:SqlStatementSource="DELETE FROM t_ssis_item_slotting;&#xA;DELETE FROM t_ssis_item_price_dimensions;"
+          SQLTask:ServerVersion="9"
+          SQLTask:ExtendedLogging="True"
+          SQLTask:LocalConnectionForLogging=""
+          SQLTask:TaskName=""
+          SQLTask:IgnoreDatabasesInNotOnlineState="False" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\PUll Slotting Data from Excel"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{E3E8298E-6B29-466B-AF51-15A758C000B3}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="PUll Slotting Data from Excel"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\PUll Slotting Data from Excel\Conditional Split 1"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Conditional Split 1"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\PUll Slotting Data from Excel\Conditional Split 1.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\PUll Slotting Data from Excel\Conditional Split 1.Inputs[Conditional Split Input].Columns[ITEM]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="ITEM"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[ITEM]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\PUll Slotting Data from Excel\Conditional Split 1.Outputs[Case 1]"
+                  description="Output 2 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="IgnoreFailure"
+                  exclusionGroup="1"
+                  name="Case 1"
+                  synchronousInputId="Package\PUll Slotting Data from Excel\Conditional Split 1.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="IgnoreFailure">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">[FINDSTRING](#{Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[ITEM]},"#N/A",1) == 1</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">FINDSTRING(ITEM,"#N/A",1) == 1</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\PUll Slotting Data from Excel\Conditional Split 1.Outputs[Conditional Split Default Output]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Conditional Split Default Output"
+                  synchronousInputId="Package\PUll Slotting Data from Excel\Conditional Split 1.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\PUll Slotting Data from Excel\Conditional Split 1.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\PUll Slotting Data from Excel\Conditional Split 1.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Conditional Split 1.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\PUll Slotting Data from Excel\Conditional Split 1.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Conditional Split 1.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\PUll Slotting Data from Excel\Conditional Split 1.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\PUll Slotting Data from Excel\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[t_ssis_item_slotting]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[AZEVIHJMSQLWU02.AAD]"
+                  connectionManagerRefId="Package.ConnectionManagers[AZEVIHJMSQLWU02.AAD]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[UOM]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="UOM"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[uom]"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[UOM]" />
+                    <inputColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[OPCO]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="OPCO"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[wh_id]"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[OPCO]" />
+                    <inputColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ITEM]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="ITEM"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[item_number]"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[ITEM]" />
+                    <inputColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Forward Location]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Forward Location"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[forward_location]"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[Forward Location]" />
+                    <inputColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[WHS_TI]"
+                      cachedDataType="r8"
+                      cachedName="WHS_TI"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ti]"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[WHS_TI]" />
+                    <inputColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[WHS_HI]"
+                      cachedDataType="r8"
+                      cachedName="WHS_HI"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[hi]"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[WHS_HI]" />
+                    <inputColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Forward Min]"
+                      cachedDataType="r8"
+                      cachedName="Forward Min"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[forward_min]"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[Forward Min]" />
+                    <inputColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Forward Max]"
+                      cachedDataType="r8"
+                      cachedName="Forward Max"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[forward_max]"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[Forward Max]" />
+                    <inputColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CASE_SCANNABLE_FL (YES OR NO)]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="CASE_SCANNABLE_FL (YES OR NO)"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[cs_scannable_flag]"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[CASE_SCANNABLE_FL (YES OR NO)]" />
+                    <inputColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[BOX_SCANNABLE_FL (YES OR NO)]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="BOX_SCANNABLE_FL (YES OR NO)"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[bx_scannable_flag]"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[BOX_SCANNABLE_FL (YES OR NO)]" />
+                    <inputColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[EACH_SCANNABLE_FL (YES OR NO)]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="EACH_SCANNABLE_FL (YES OR NO)"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ea_scannable_flag]"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[EACH_SCANNABLE_FL (YES OR NO)]" />
+                    <inputColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CASE_REQUIRES_CRTNZTN_FL (Y or N)]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="CASE_REQUIRES_CRTNZTN_FL (Y or N)"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[cs_requires_cartonization_flag]"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[CASE_REQUIRES_CRTNZTN_FL (Y or N)]" />
+                    <inputColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[&quot;BOX_REQUIRES_CRTNZTN_FL (YES or NO)&quot;]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="&quot;BOX_REQUIRES_CRTNZTN_FL (YES or NO)&quot;"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[bx_requires_cartonization_flag]"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[&quot;BOX_REQUIRES_CRTNZTN_FL (YES or NO)&quot;]" />
+                    <inputColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[EACH_REQUIRES_CRTNZTN_FL (YES OR NO)]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="EACH_REQUIRES_CRTNZTN_FL (YES OR NO)"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ea_requires_cartonization_flag]"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[EACH_REQUIRES_CRTNZTN_FL (YES OR NO)]" />
+                    <inputColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Protective Packaging Req'd(Y/N)]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Protective Packaging Req'd(Y/N)"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[protective_packaging_flag]"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[Protective Packaging Req'd(Y/N)]" />
+                    <inputColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CNVYBLE_CS_FL (NO or YES value)]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="CNVYBLE_CS_FL (NO or YES value)"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[cs_conveyable_flag]"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[CNVYBLE_CS_FL (NO or YES value)]" />
+                    <inputColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CNVYBLE_BX_FL (NO or YES value)]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="CNVYBLE_BX_FL (NO or YES value)"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[bx_conveyable_flag]"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[CNVYBLE_BX_FL (NO or YES value)]" />
+                    <inputColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CNVYBLE_EA_FL (NO or YES value)]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="CNVYBLE_EA_FL (NO or YES value)"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ea_conveyable_flag]"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[CNVYBLE_EA_FL (NO or YES value)]" />
+                    <inputColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Class 1]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Class 1"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[class_1]"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[Class 1]" />
+                    <inputColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[&quot;Class 2 IF ALL LEAVE BLANK&quot;]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="&quot;Class 2 IF ALL LEAVE BLANK&quot;"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[class_2]"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[&quot;Class 2 IF ALL LEAVE BLANK&quot;]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[wh_id]"
+                      dataType="wstr"
+                      length="10"
+                      name="wh_id" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[item_number]"
+                      dataType="wstr"
+                      length="30"
+                      name="item_number" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[forward_location]"
+                      dataType="wstr"
+                      length="50"
+                      name="forward_location" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[uom]"
+                      dataType="wstr"
+                      length="10"
+                      name="uom" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ti]"
+                      dataType="wstr"
+                      length="255"
+                      name="ti" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[hi]"
+                      dataType="wstr"
+                      length="255"
+                      name="hi" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[forward_min]"
+                      dataType="wstr"
+                      length="255"
+                      name="forward_min" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[forward_max]"
+                      dataType="wstr"
+                      length="255"
+                      name="forward_max" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[cs_scannable_flag]"
+                      dataType="wstr"
+                      length="5"
+                      name="cs_scannable_flag" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[bx_scannable_flag]"
+                      dataType="wstr"
+                      length="5"
+                      name="bx_scannable_flag" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ea_scannable_flag]"
+                      dataType="wstr"
+                      length="5"
+                      name="ea_scannable_flag" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[cs_requires_cartonization_flag]"
+                      dataType="wstr"
+                      length="5"
+                      name="cs_requires_cartonization_flag" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[bx_requires_cartonization_flag]"
+                      dataType="wstr"
+                      length="5"
+                      name="bx_requires_cartonization_flag" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ea_requires_cartonization_flag]"
+                      dataType="wstr"
+                      length="5"
+                      name="ea_requires_cartonization_flag" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[protective_packaging_flag]"
+                      dataType="wstr"
+                      length="5"
+                      name="protective_packaging_flag" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[cs_conveyable_flag]"
+                      dataType="wstr"
+                      length="5"
+                      name="cs_conveyable_flag" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[bx_conveyable_flag]"
+                      dataType="wstr"
+                      length="5"
+                      name="bx_conveyable_flag" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ea_conveyable_flag]"
+                      dataType="wstr"
+                      length="5"
+                      name="ea_conveyable_flag" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[class_1]"
+                      dataType="wstr"
+                      length="10"
+                      name="class_1" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[class_2]"
+                      dataType="wstr"
+                      length="10"
+                      name="class_2" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[import_error]"
+                      dataType="nText"
+                      name="import_error" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\PUll Slotting Data from Excel\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\PUll Slotting Data from Excel\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\PUll Slotting Data from Excel\Slotting"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Excel Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Excel Source"
+              name="Slotting"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">'2nd Slotting Sheet$'</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mapping from parameters in the SQL command to variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\PUll Slotting Data from Excel\Slotting.Connections[OleDbConnection]"
+                  connectionManagerID="{19BB674D-7DAE-4A0D-B895-45FFB6BDD598}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[Excel-DE]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output]"
+                  name="Excel Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[OPCO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[OPCO]"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[OPCO]"
+                      name="OPCO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[ITEM]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[ITEM]"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[ITEM]"
+                      name="ITEM"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[DESC]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[DESC]"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[DESC]"
+                      name="DESC"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[Wh_status]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[Wh_status]"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[Wh_status]"
+                      name="Wh_status"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[Forward Location]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[Forward Location]"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[Forward Location]"
+                      name="Forward Location"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[Location Desc]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[Location Desc]"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[Location Desc]"
+                      name="Location Desc"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[UOM]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[UOM]"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[UOM]"
+                      name="UOM"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[WHS_TI]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[WHS_TI]"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[WHS_TI]"
+                      name="WHS_TI"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[WHS_HI]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[WHS_HI]"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[WHS_HI]"
+                      name="WHS_HI"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[Suggested Hi]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[Suggested Hi]"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[Suggested Hi]"
+                      name="Suggested Hi"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[Forward Min]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[Forward Min]"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[Forward Min]"
+                      name="Forward Min"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[Forward Max]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[Forward Max]"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[Forward Max]"
+                      name="Forward Max"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[CASE_SCANNABLE_FL (YES OR NO)]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[CASE_SCANNABLE_FL (YES OR NO)]"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[CASE_SCANNABLE_FL (YES OR NO)]"
+                      name="CASE_SCANNABLE_FL (YES OR NO)"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[BOX_SCANNABLE_FL (YES OR NO)]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[BOX_SCANNABLE_FL (YES OR NO)]"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[BOX_SCANNABLE_FL (YES OR NO)]"
+                      name="BOX_SCANNABLE_FL (YES OR NO)"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[EACH_SCANNABLE_FL (YES OR NO)]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[EACH_SCANNABLE_FL (YES OR NO)]"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[EACH_SCANNABLE_FL (YES OR NO)]"
+                      name="EACH_SCANNABLE_FL (YES OR NO)"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[CASE_REQUIRES_CRTNZTN_FL (Y or N)]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[CASE_REQUIRES_CRTNZTN_FL (Y or N)]"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[CASE_REQUIRES_CRTNZTN_FL (Y or N)]"
+                      name="CASE_REQUIRES_CRTNZTN_FL (Y or N)"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[&quot;BOX_REQUIRES_CRTNZTN_FL (YES or NO)&quot;]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[&quot;BOX_REQUIRES_CRTNZTN_FL (YES or NO)&quot;]"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[&quot;BOX_REQUIRES_CRTNZTN_FL (YES or NO)&quot;]"
+                      name="&quot;BOX_REQUIRES_CRTNZTN_FL (YES or NO)&quot;"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[EACH_REQUIRES_CRTNZTN_FL (YES OR NO)]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[EACH_REQUIRES_CRTNZTN_FL (YES OR NO)]"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[EACH_REQUIRES_CRTNZTN_FL (YES OR NO)]"
+                      name="EACH_REQUIRES_CRTNZTN_FL (YES OR NO)"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[Protective Packaging Req'd(Y/N)]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[Protective Packaging Req'd(Y/N)]"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[Protective Packaging Req'd(Y/N)]"
+                      name="Protective Packaging Req'd(Y/N)"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[CNVYBLE_CS_FL (NO or YES value)]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[CNVYBLE_CS_FL (NO or YES value)]"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[CNVYBLE_CS_FL (NO or YES value)]"
+                      name="CNVYBLE_CS_FL (NO or YES value)"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[CNVYBLE_BX_FL (NO or YES value)]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[CNVYBLE_BX_FL (NO or YES value)]"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[CNVYBLE_BX_FL (NO or YES value)]"
+                      name="CNVYBLE_BX_FL (NO or YES value)"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[CNVYBLE_EA_FL (NO or YES value)]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[CNVYBLE_EA_FL (NO or YES value)]"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[CNVYBLE_EA_FL (NO or YES value)]"
+                      name="CNVYBLE_EA_FL (NO or YES value)"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[Class 1]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[Class 1]"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[Class 1]"
+                      name="Class 1"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[&quot;Class 2 IF ALL LEAVE BLANK&quot;]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[&quot;Class 2 IF ALL LEAVE BLANK&quot;]"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[&quot;Class 2 IF ALL LEAVE BLANK&quot;]"
+                      name="&quot;Class 2 IF ALL LEAVE BLANK&quot;"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[CASE update]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[CASE update]"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[CASE update]"
+                      name="CASE update"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[BOX update]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[BOX update]"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[BOX update]"
+                      name="BOX update"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[EA update]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[EA update]"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[EA update]"
+                      name="EA update"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[Prot Packaging update]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[Prot Packaging update]"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[Prot Packaging update]"
+                      name="Prot Packaging update"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[CLASS]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[CLASS]"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[CLASS]"
+                      name="CLASS"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[t_fwd_pick]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[t_fwd_pick]"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[t_fwd_pick]"
+                      name="t_fwd_pick"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[Verification Table Insert]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[Verification Table Insert]"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[Verification Table Insert]"
+                      name="Verification Table Insert"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[Column2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[Column2]"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[Column2]"
+                      name="Column2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[Column3]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[Column3]"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[Column3]"
+                      name="Column3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[relabel_flag]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[relabel_flag]"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].Columns[relabel_flag]"
+                      name="relabel_flag"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[OPCO]"
+                      dataType="wstr"
+                      length="255"
+                      name="OPCO" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[ITEM]"
+                      dataType="wstr"
+                      length="255"
+                      name="ITEM" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[DESC]"
+                      dataType="wstr"
+                      length="255"
+                      name="DESC" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[Wh_status]"
+                      dataType="wstr"
+                      length="255"
+                      name="Wh_status" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[Forward Location]"
+                      dataType="wstr"
+                      length="255"
+                      name="Forward Location" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[Location Desc]"
+                      dataType="wstr"
+                      length="255"
+                      name="Location Desc" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[UOM]"
+                      dataType="wstr"
+                      length="255"
+                      name="UOM" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[WHS_TI]"
+                      dataType="r8"
+                      name="WHS_TI" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[WHS_HI]"
+                      dataType="r8"
+                      name="WHS_HI" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[Suggested Hi]"
+                      dataType="r8"
+                      name="Suggested Hi" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[Forward Min]"
+                      dataType="r8"
+                      name="Forward Min" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[Forward Max]"
+                      dataType="r8"
+                      name="Forward Max" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[CASE_SCANNABLE_FL (YES OR NO)]"
+                      dataType="wstr"
+                      length="255"
+                      name="CASE_SCANNABLE_FL (YES OR NO)" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[BOX_SCANNABLE_FL (YES OR NO)]"
+                      dataType="wstr"
+                      length="255"
+                      name="BOX_SCANNABLE_FL (YES OR NO)" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[EACH_SCANNABLE_FL (YES OR NO)]"
+                      dataType="wstr"
+                      length="255"
+                      name="EACH_SCANNABLE_FL (YES OR NO)" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[CASE_REQUIRES_CRTNZTN_FL (Y or N)]"
+                      dataType="wstr"
+                      length="255"
+                      name="CASE_REQUIRES_CRTNZTN_FL (Y or N)" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[&quot;BOX_REQUIRES_CRTNZTN_FL (YES or NO)&quot;]"
+                      dataType="wstr"
+                      length="255"
+                      name="&quot;BOX_REQUIRES_CRTNZTN_FL (YES or NO)&quot;" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[EACH_REQUIRES_CRTNZTN_FL (YES OR NO)]"
+                      dataType="wstr"
+                      length="255"
+                      name="EACH_REQUIRES_CRTNZTN_FL (YES OR NO)" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[Protective Packaging Req'd(Y/N)]"
+                      dataType="wstr"
+                      length="255"
+                      name="Protective Packaging Req'd(Y/N)" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[CNVYBLE_CS_FL (NO or YES value)]"
+                      dataType="wstr"
+                      length="255"
+                      name="CNVYBLE_CS_FL (NO or YES value)" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[CNVYBLE_BX_FL (NO or YES value)]"
+                      dataType="wstr"
+                      length="255"
+                      name="CNVYBLE_BX_FL (NO or YES value)" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[CNVYBLE_EA_FL (NO or YES value)]"
+                      dataType="wstr"
+                      length="255"
+                      name="CNVYBLE_EA_FL (NO or YES value)" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[Class 1]"
+                      dataType="wstr"
+                      length="255"
+                      name="Class 1" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[&quot;Class 2 IF ALL LEAVE BLANK&quot;]"
+                      dataType="wstr"
+                      length="255"
+                      name="&quot;Class 2 IF ALL LEAVE BLANK&quot;" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[CASE update]"
+                      dataType="wstr"
+                      length="255"
+                      name="CASE update" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[BOX update]"
+                      dataType="wstr"
+                      length="255"
+                      name="BOX update" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[EA update]"
+                      dataType="wstr"
+                      length="255"
+                      name="EA update" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[Prot Packaging update]"
+                      dataType="wstr"
+                      length="255"
+                      name="Prot Packaging update" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[CLASS]"
+                      dataType="wstr"
+                      length="255"
+                      name="CLASS" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[t_fwd_pick]"
+                      dataType="wstr"
+                      length="255"
+                      name="t_fwd_pick" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[Verification Table Insert]"
+                      dataType="wstr"
+                      length="255"
+                      name="Verification Table Insert" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[Column2]"
+                      dataType="wstr"
+                      length="255"
+                      name="Column2" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[Column3]"
+                      dataType="wstr"
+                      length="255"
+                      name="Column3" />
+                    <externalMetadataColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output].ExternalColumns[relabel_flag]"
+                      dataType="wstr"
+                      length="255"
+                      name="relabel_flag" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output]"
+                  isErrorOut="true"
+                  name="Excel Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[OPCO]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[OPCO]"
+                      name="OPCO" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[ITEM]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[ITEM]"
+                      name="ITEM" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[DESC]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[DESC]"
+                      name="DESC" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[Wh_status]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[Wh_status]"
+                      name="Wh_status" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[Forward Location]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[Forward Location]"
+                      name="Forward Location" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[Location Desc]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[Location Desc]"
+                      name="Location Desc" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[UOM]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[UOM]"
+                      name="UOM" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[WHS_TI]"
+                      dataType="r8"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[WHS_TI]"
+                      name="WHS_TI" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[WHS_HI]"
+                      dataType="r8"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[WHS_HI]"
+                      name="WHS_HI" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[Suggested Hi]"
+                      dataType="r8"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[Suggested Hi]"
+                      name="Suggested Hi" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[Forward Min]"
+                      dataType="r8"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[Forward Min]"
+                      name="Forward Min" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[Forward Max]"
+                      dataType="r8"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[Forward Max]"
+                      name="Forward Max" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[CASE_SCANNABLE_FL (YES OR NO)]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[CASE_SCANNABLE_FL (YES OR NO)]"
+                      name="CASE_SCANNABLE_FL (YES OR NO)" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[BOX_SCANNABLE_FL (YES OR NO)]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[BOX_SCANNABLE_FL (YES OR NO)]"
+                      name="BOX_SCANNABLE_FL (YES OR NO)" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[EACH_SCANNABLE_FL (YES OR NO)]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[EACH_SCANNABLE_FL (YES OR NO)]"
+                      name="EACH_SCANNABLE_FL (YES OR NO)" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[CASE_REQUIRES_CRTNZTN_FL (Y or N)]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[CASE_REQUIRES_CRTNZTN_FL (Y or N)]"
+                      name="CASE_REQUIRES_CRTNZTN_FL (Y or N)" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[&quot;BOX_REQUIRES_CRTNZTN_FL (YES or NO)&quot;]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[&quot;BOX_REQUIRES_CRTNZTN_FL (YES or NO)&quot;]"
+                      name="&quot;BOX_REQUIRES_CRTNZTN_FL (YES or NO)&quot;" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[EACH_REQUIRES_CRTNZTN_FL (YES OR NO)]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[EACH_REQUIRES_CRTNZTN_FL (YES OR NO)]"
+                      name="EACH_REQUIRES_CRTNZTN_FL (YES OR NO)" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[Protective Packaging Req'd(Y/N)]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[Protective Packaging Req'd(Y/N)]"
+                      name="Protective Packaging Req'd(Y/N)" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[CNVYBLE_CS_FL (NO or YES value)]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[CNVYBLE_CS_FL (NO or YES value)]"
+                      name="CNVYBLE_CS_FL (NO or YES value)" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[CNVYBLE_BX_FL (NO or YES value)]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[CNVYBLE_BX_FL (NO or YES value)]"
+                      name="CNVYBLE_BX_FL (NO or YES value)" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[CNVYBLE_EA_FL (NO or YES value)]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[CNVYBLE_EA_FL (NO or YES value)]"
+                      name="CNVYBLE_EA_FL (NO or YES value)" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[Class 1]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[Class 1]"
+                      name="Class 1" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[&quot;Class 2 IF ALL LEAVE BLANK&quot;]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[&quot;Class 2 IF ALL LEAVE BLANK&quot;]"
+                      name="&quot;Class 2 IF ALL LEAVE BLANK&quot;" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[relabel_flag]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[relabel_flag]"
+                      name="relabel_flag" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[CASE update]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[CASE update]"
+                      name="CASE update" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[BOX update]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[BOX update]"
+                      name="BOX update" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[EA update]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[EA update]"
+                      name="EA update" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[Prot Packaging update]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[Prot Packaging update]"
+                      name="Prot Packaging update" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[CLASS]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[CLASS]"
+                      name="CLASS" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[t_fwd_pick]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[t_fwd_pick]"
+                      name="t_fwd_pick" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[Verification Table Insert]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[Verification Table Insert]"
+                      name="Verification Table Insert" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[Column2]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[Column2]"
+                      name="Column2" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[Column3]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[Column3]"
+                      name="Column3" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\PUll Slotting Data from Excel.Paths[Conditional Split Default Output]"
+              endId="Package\PUll Slotting Data from Excel\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Conditional Split Default Output"
+              startId="Package\PUll Slotting Data from Excel\Conditional Split 1.Outputs[Conditional Split Default Output]" />
+            <path
+              refId="Package\PUll Slotting Data from Excel.Paths[Excel Source Output]"
+              endId="Package\PUll Slotting Data from Excel\Conditional Split 1.Inputs[Conditional Split Input]"
+              name="Excel Source Output"
+              startId="Package\PUll Slotting Data from Excel\Slotting.Outputs[Excel Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Pulling Pricing Data From Excel"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{A4E20F37-07AB-4133-9B67-72A021A0B410}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Pulling Pricing Data From Excel"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Pulling Pricing Data From Excel\Conditional Split"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Conditional Split"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Pulling Pricing Data From Excel\Conditional Split.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Conditional Split.Inputs[Conditional Split Input].Columns[ITMID]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="ITMID"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[ITMID]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Pulling Pricing Data From Excel\Conditional Split.Outputs[Case 1]"
+                  description="Output 2 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="IgnoreFailure"
+                  exclusionGroup="1"
+                  name="Case 1"
+                  synchronousInputId="Package\Pulling Pricing Data From Excel\Conditional Split.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="IgnoreFailure">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">[FINDSTRING](#{Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[ITMID]},"#N/A",1) == 1</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">FINDSTRING(ITMID,"#N/A",1) == 1</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Pulling Pricing Data From Excel\Conditional Split.Outputs[Conditional Split Default Output]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Conditional Split Default Output"
+                  synchronousInputId="Package\Pulling Pricing Data From Excel\Conditional Split.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Pulling Pricing Data From Excel\Conditional Split.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\Pulling Pricing Data From Excel\Conditional Split.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Pulling Pricing Data From Excel\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Pulling Pricing Data From Excel\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Excel Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Excel Source"
+              name="Pricing Dimensions"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">Pricing_Dim_UPDATE$</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mapping from parameters in the SQL command to variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Connections[OleDbConnection]"
+                  connectionManagerID="{19BB674D-7DAE-4A0D-B895-45FFB6BDD598}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[Excel-DE]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output]"
+                  name="Excel Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[WHSID]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[WHSID]"
+                      length="255"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[WHSID]"
+                      name="WHSID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[ITMID]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[ITMID]"
+                      length="255"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[ITMID]"
+                      name="ITMID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[APCSTAM]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[APCSTAM]"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[APCSTAM]"
+                      name="APCSTAM"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[WHISTSCD]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[WHISTSCD]"
+                      length="255"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[WHISTSCD]"
+                      name="WHISTSCD"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[CS L]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[CS L]"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[CS L]"
+                      name="CS L"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[CS W]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[CS W]"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[CS W]"
+                      name="CS W"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[CS H]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[CS H]"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[CS H]"
+                      name="CS H"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[BX L]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[BX L]"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[BX L]"
+                      name="BX L"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[BX W]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[BX W]"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[BX W]"
+                      name="BX W"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[BX H]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[BX H]"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[BX H]"
+                      name="BX H"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[EA L]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[EA L]"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[EA L]"
+                      name="EA L"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[EA WD]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[EA WD]"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[EA WD]"
+                      name="EA WD"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[EA H]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[EA H]"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[EA H]"
+                      name="EA H"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[CS WT]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[CS WT]"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[CS WT]"
+                      name="CS WT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[BX WT]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[BX WT]"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[BX WT]"
+                      name="BX WT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[EA WT]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[EA WT]"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[EA WT]"
+                      name="EA WT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[CS]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[CS]"
+                      length="255"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[CS]"
+                      name="CS"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[BX]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[BX]"
+                      length="255"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[BX]"
+                      name="BX"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[EA]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[EA]"
+                      length="255"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[EA]"
+                      name="EA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[Price]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[Price]"
+                      length="255"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[Price]"
+                      name="Price"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[WHSID]"
+                      dataType="wstr"
+                      length="255"
+                      name="WHSID" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[ITMID]"
+                      dataType="wstr"
+                      length="255"
+                      name="ITMID" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[APCSTAM]"
+                      dataType="r8"
+                      name="APCSTAM" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[WHISTSCD]"
+                      dataType="wstr"
+                      length="255"
+                      name="WHISTSCD" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[CS L]"
+                      dataType="r8"
+                      name="CS L" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[CS W]"
+                      dataType="r8"
+                      name="CS W" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[CS H]"
+                      dataType="r8"
+                      name="CS H" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[BX L]"
+                      dataType="r8"
+                      name="BX L" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[BX W]"
+                      dataType="r8"
+                      name="BX W" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[BX H]"
+                      dataType="r8"
+                      name="BX H" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[EA L]"
+                      dataType="r8"
+                      name="EA L" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[EA WD]"
+                      dataType="r8"
+                      name="EA WD" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[EA H]"
+                      dataType="r8"
+                      name="EA H" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[CS WT]"
+                      dataType="r8"
+                      name="CS WT" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[BX WT]"
+                      dataType="r8"
+                      name="BX WT" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[EA WT]"
+                      dataType="r8"
+                      name="EA WT" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[CS]"
+                      dataType="wstr"
+                      length="255"
+                      name="CS" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[BX]"
+                      dataType="wstr"
+                      length="255"
+                      name="BX" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[EA]"
+                      dataType="wstr"
+                      length="255"
+                      name="EA" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].ExternalColumns[Price]"
+                      dataType="wstr"
+                      length="255"
+                      name="Price" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output]"
+                  isErrorOut="true"
+                  name="Excel Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[WHSID]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[WHSID]"
+                      name="WHSID" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[ITMID]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[ITMID]"
+                      name="ITMID" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[APCSTAM]"
+                      dataType="r8"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[APCSTAM]"
+                      name="APCSTAM" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[WHISTSCD]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[WHISTSCD]"
+                      name="WHISTSCD" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[CS L]"
+                      dataType="r8"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[CS L]"
+                      name="CS L" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[CS W]"
+                      dataType="r8"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[CS W]"
+                      name="CS W" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[CS H]"
+                      dataType="r8"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[CS H]"
+                      name="CS H" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[BX L]"
+                      dataType="r8"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[BX L]"
+                      name="BX L" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[BX W]"
+                      dataType="r8"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[BX W]"
+                      name="BX W" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[BX H]"
+                      dataType="r8"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[BX H]"
+                      name="BX H" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[EA L]"
+                      dataType="r8"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[EA L]"
+                      name="EA L" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[EA WD]"
+                      dataType="r8"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[EA WD]"
+                      name="EA WD" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[EA H]"
+                      dataType="r8"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[EA H]"
+                      name="EA H" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[CS WT]"
+                      dataType="r8"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[CS WT]"
+                      name="CS WT" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[BX WT]"
+                      dataType="r8"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[BX WT]"
+                      name="BX WT" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[EA WT]"
+                      dataType="r8"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[EA WT]"
+                      name="EA WT" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[CS]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[CS]"
+                      name="CS" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[BX]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[BX]"
+                      name="BX" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[EA]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[EA]"
+                      name="EA" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[Price]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[Price]"
+                      name="Price" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Loads data into an ADO.NET-compliant database that uses a database table or view. Load data into a new or existing table. For example, use an ADO.NET provider for ODBC to load data into an ODBC destination.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Loads data into an ADO.NET-compliant database that uses a database table or view. Load data into a new or existing table. For example, use an ADO.NET provider for ODBC to load data into an ODBC destination."
+              name="t_ssis_item_price_dimensions"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="The Destination database table name."
+                  expressionType="Notify"
+                  name="TableOrViewName"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">"dbo"."t_ssis_item_price_dimensions"</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specify the number of rows per batch. The default is 0 which uses the same size as SSIS internal buffer. "
+                  expressionType="Notify"
+                  name="BatchSize">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out. A value of 0 indicates infinite time-out. "
+                  expressionType="Notify"
+                  name="CommandTimeout">30</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether to use the SqlBulkCopy interface to improve the performance of bulk insert operations. Only certain providers support this interface."
+                  expressionType="Notify"
+                  name="UseBulkInsertWhenPossible">true</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.ADONETDestination</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Connections[IDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[AZVIHJMSQLWD01.AAD]"
+                  connectionManagerRefId="Package.ConnectionManagers[AZVIHJMSQLWD01.AAD]"
+                  description="Managed connection manager"
+                  name="IDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input]"
+                  errorRowDisposition="IgnoreFailure"
+                  hasSideEffects="true"
+                  name="ADO NET Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].Columns[WHSID]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="WHSID"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[wh_id]"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[WHSID]" />
+                    <inputColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].Columns[ITMID]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="ITMID"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[item_number]"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[ITMID]" />
+                    <inputColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].Columns[APCSTAM]"
+                      cachedDataType="r8"
+                      cachedName="APCSTAM"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[price]"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[APCSTAM]" />
+                    <inputColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].Columns[CS L]"
+                      cachedDataType="r8"
+                      cachedName="CS L"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[cs_length]"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[CS L]" />
+                    <inputColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].Columns[CS W]"
+                      cachedDataType="r8"
+                      cachedName="CS W"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[cs_width]"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[CS W]" />
+                    <inputColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].Columns[CS H]"
+                      cachedDataType="r8"
+                      cachedName="CS H"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[cs_height]"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[CS H]" />
+                    <inputColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].Columns[CS WT]"
+                      cachedDataType="r8"
+                      cachedName="CS WT"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[cs_weight]"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[CS WT]" />
+                    <inputColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].Columns[BX L]"
+                      cachedDataType="r8"
+                      cachedName="BX L"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[bx_length]"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[BX L]" />
+                    <inputColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].Columns[BX W]"
+                      cachedDataType="r8"
+                      cachedName="BX W"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[bx_width]"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[BX W]" />
+                    <inputColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].Columns[BX H]"
+                      cachedDataType="r8"
+                      cachedName="BX H"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[bx_height]"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[BX H]" />
+                    <inputColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].Columns[BX WT]"
+                      cachedDataType="r8"
+                      cachedName="BX WT"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[bx_weight]"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[BX WT]" />
+                    <inputColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].Columns[EA L]"
+                      cachedDataType="r8"
+                      cachedName="EA L"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[ea_length]"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[EA L]" />
+                    <inputColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].Columns[EA WD]"
+                      cachedDataType="r8"
+                      cachedName="EA WD"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[ea_width]"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[EA WD]" />
+                    <inputColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].Columns[EA H]"
+                      cachedDataType="r8"
+                      cachedName="EA H"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[ea_height]"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[EA H]" />
+                    <inputColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].Columns[EA WT]"
+                      cachedDataType="r8"
+                      cachedName="EA WT"
+                      externalMetadataColumnId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[ea_weight]"
+                      lineageId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output].Columns[EA WT]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[wh_id]"
+                      dataType="wstr"
+                      length="10"
+                      name="wh_id" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[item_number]"
+                      dataType="wstr"
+                      length="30"
+                      name="item_number" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[price]"
+                      dataType="r8"
+                      name="price" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[cs_length]"
+                      dataType="r8"
+                      name="cs_length" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[cs_width]"
+                      dataType="r8"
+                      name="cs_width" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[cs_height]"
+                      dataType="r8"
+                      name="cs_height" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[cs_weight]"
+                      dataType="r8"
+                      name="cs_weight" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[bx_length]"
+                      dataType="r8"
+                      name="bx_length" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[bx_width]"
+                      dataType="r8"
+                      name="bx_width" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[bx_height]"
+                      dataType="r8"
+                      name="bx_height" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[bx_weight]"
+                      dataType="r8"
+                      name="bx_weight" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[ea_length]"
+                      dataType="r8"
+                      name="ea_length" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[ea_width]"
+                      dataType="r8"
+                      name="ea_width" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[ea_height]"
+                      dataType="r8"
+                      name="ea_height" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[ea_weight]"
+                      dataType="r8"
+                      name="ea_weight" />
+                    <externalMetadataColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input].ExternalColumns[import_error]"
+                      dataType="wstr"
+                      length="2147483647"
+                      name="import_error" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Outputs[ADO NET Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="ADO NET Destination Error Output"
+                  synchronousInputId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Outputs[ADO NET Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Outputs[ADO NET Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Outputs[ADO NET Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Outputs[ADO NET Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Pulling Pricing Data From Excel.Paths[Conditional Split Default Output]"
+              endId="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions.Inputs[ADO NET Destination Input]"
+              name="Conditional Split Default Output"
+              startId="Package\Pulling Pricing Data From Excel\Conditional Split.Outputs[Conditional Split Default Output]" />
+            <path
+              refId="Package\Pulling Pricing Data From Excel.Paths[Excel Source Output]"
+              endId="Package\Pulling Pricing Data From Excel\Conditional Split.Inputs[Conditional Split Input]"
+              name="Excel Source Output"
+              startId="Package\Pulling Pricing Data From Excel\Pricing Dimensions.Outputs[Excel Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Revert Table Changes"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{2B3CFE1C-6A9E-43FA-A045-40286D16BDE0}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Revert Table Changes"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C735B57B-B40D-4C67-B1C5-CE40EDF67C6A}"
+          SQLTask:SqlStatementSource="ALTER TABLE [dbo].[t_ssis_item_slotting]&#xA;ALTER COLUMN [hi] INT NULL&#xA;GO&#xA;ALTER TABLE [dbo].[t_ssis_item_slotting]&#xA;ALTER COLUMN [ti] INT NULL&#xA;GO&#xA;ALTER TABLE [dbo].[t_ssis_item_slotting]&#xA;ALTER COLUMN [forward_min] INT NULL&#xA;GO&#xA;ALTER TABLE [dbo].[t_ssis_item_slotting]&#xA;ALTER COLUMN [forward_max] INT NULL" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Run Slotting Tasks"
+      DTS:CreationName="Microsoft.DbMaintenanceTSQLExecuteTask"
+      DTS:Description="Execute T-SQL Statement Task"
+      DTS:DTSID="{67379F98-4BD3-4E83-B30A-3407D8B7CB48}"
+      DTS:ExecutableType="Microsoft.DbMaintenanceTSQLExecuteTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Run Slotting Tasks"
+      DTS:TaskContact="Execute T-SQL Statement Task; Microsoft Corporation; Microsoft SQL Server v9; © 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{F14CE224-9BEB-46CB-9832-B528D9326E5B}"
+          SQLTask:SqlStatementSource="EXEC [usp_ssis_slotting]&#xA;@in_wh_id&#x9;= 'VP',&#xA;@in_username&#x9;= 'VTRBILL',&#xA;@in_delete_fwd&#x9;= 0,&#xA;@in_debug&#x9;= 0&#xA;"
+          SQLTask:ServerVersion="9"
+          SQLTask:ExtendedLogging="True"
+          SQLTask:LocalConnectionForLogging=""
+          SQLTask:TaskName=""
+          SQLTask:IgnoreDatabasesInNotOnlineState="False" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Blank '2ND POSITION - NO SLOTTING' In Forward MAX"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{8DAD2495-D812-44B0-8C0D-FC146C52F95C}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Blank '2ND POSITION - NO SLOTTING' In Forward MAX"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C735B57B-B40D-4C67-B1C5-CE40EDF67C6A}"
+          SQLTask:SqlStatementSource="&#xA;UPDATE [dbo].[t_ssis_item_slotting]&#xA;SET [forward_max] = ''&#xA;WHERE 1=1&#xA;AND wh_id = 'VP' &#xA;AND [forward_max] LIKE '2ND POSITION - NO SLOTTING' " xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{60FFC862-273A-4522-8364-138771A40671}"
+      DTS:From="Package\PUll Slotting Data from Excel"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\SQL Blank '2ND POSITION - NO SLOTTING' In Forward MAX" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{A1E2CCF0-45E3-42E1-ADFA-4E3853CD5AE2}"
+      DTS:From="Package\Clear Working Tables"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Change Table to get Data inserted" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{7AD08071-5B11-42A6-9CC1-B925E68A12D0}"
+      DTS:From="Package\Pulling Pricing Data From Excel"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Revert Table Changes" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{5ABA53AD-D442-4889-9EF0-31B317B70CBF}"
+      DTS:From="Package\SQL Blank '2ND POSITION - NO SLOTTING' In Forward MAX"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Pulling Pricing Data From Excel" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{241623B3-CE0B-4D55-A8C1-6CF1CC5F4623}"
+      DTS:From="Package\Change Table to get Data inserted"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\PUll Slotting Data from Excel" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{A8140A14-7707-453D-9DB6-D775B227E6E4}"
+      DTS:From="Package\Revert Table Changes"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 5"
+      DTS:To="Package\Run Slotting Tasks" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="241.333333333334,42.6666666666667"
+          Id="Package\Change Table to get Data inserted"
+          TopLeft="148.749993350357,89.0499957537653" />
+        <NodeLayout
+          Size="180,42.6666666666667"
+          Id="Package\Clear Working Tables"
+          TopLeft="169.24999480322,16.4500002169609" />
+        <NodeLayout
+          Size="214.666666666667,42.6666666666667"
+          Id="Package\PUll Slotting Data from Excel"
+          TopLeft="156.624995278195,189.849996621609" />
+        <NodeLayout
+          Size="225.333333333334,42.6666666666667"
+          Id="Package\Pulling Pricing Data From Excel"
+          TopLeft="160.624992819503,398.449981000424" />
+        <NodeLayout
+          Size="182.666666666667,42.6666666666667"
+          Id="Package\Revert Table Changes"
+          TopLeft="176.874992093072,500.499976134301" />
+        <NodeLayout
+          Size="166.666666666667,42.6666666666667"
+          Id="Package\Run Slotting Tasks"
+          TopLeft="188.124993825331,585.049983975888" />
+        <NodeLayout
+          Size="242,75.3333333333334"
+          Id="Package\SQL Blank '2ND POSITION - NO SLOTTING' In Forward MAX"
+          TopLeft="149.374993322417,274.949986889363" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="267.166660966973,232.516663288276">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,42.4333236010874"
+              Start="0,0"
+              End="0,34.9333236010874">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.9333236010874" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="259.24999480322,59.1166668836276">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="10.1666652138036,29.9333288701377"
+              Start="0,0"
+              End="10.1666652138036,22.4333288701377">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,10.9666644350689" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10.9666644350689"
+                    Point2="0,14.9666644350689"
+                    Point3="4,14.9666644350689" />
+                  <mssgle:LineSegment
+                    End="6.16666521380364,14.9666644350689" />
+                  <mssgle:CubicBezierSegment
+                    Point1="6.16666521380364,14.9666644350689"
+                    Point2="10.1666652138036,14.9666644350689"
+                    Point3="10.1666652138036,18.9666644350689" />
+                  <mssgle:LineSegment
+                    End="10.1666652138036,22.4333288701377" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="270.749992456287,441.11664766709">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.3833284672106"
+              Start="0,0"
+              End="0,51.8833284672106">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,51.8833284672106" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="271.833326404294,350.283320222696">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,48.1666607777278"
+              Start="0,0"
+              End="0,40.6666607777278">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,40.6666607777278" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 4]"
+          TopLeft="266.687494314276,131.716662420432">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,58.133334201177"
+              Start="0,0"
+              End="0,50.633334201177">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,50.633334201177" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 5]"
+          TopLeft="269.833326292535,543.166642800968">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,41.8833411749204"
+              Start="0,0"
+              End="0,34.3833411749204">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.3833411749204" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\PUll Slotting Data from Excel">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="114.666666666667,42.6666666666667"
+          Id="Package\PUll Slotting Data from Excel\Slotting"
+          TopLeft="393.374985164032,190.59999150753" />
+        <NodeLayout
+          Size="158.666666666667,42"
+          Id="Package\PUll Slotting Data from Excel\Conditional Split 1"
+          TopLeft="378.874985164032,278.749991476536" />
+        <NodeLayout
+          Size="172,42.6666666666667"
+          Id="Package\PUll Slotting Data from Excel\OLE DB Destination"
+          TopLeft="378.124983096496,390.649981372357" />
+        <EdgeLayout
+          Id="Package\PUll Slotting Data from Excel.Paths[Excel Source Output]"
+          TopLeft="454.458318497365,233.266658174197">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,45.483333302339"
+              Start="0,0"
+              End="0,37.983333302339">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.983333302339" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\PUll Slotting Data from Excel.Paths[Conditional Split Default Output]"
+          TopLeft="461.166650796931,320.749991476536">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,69.8999898958215"
+              Start="0,0"
+              End="0,62.3999898958215">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,62.3999898958215" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-70.61390625,25.3708933854107,141.2278125,11.658203125"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\PUll Slotting Data from Excel\Slotting">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\PUll Slotting Data from Excel\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Pulling Pricing Data From Excel">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="218.666666666667,42.6666666666667"
+          Id="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions"
+          TopLeft="110.714282414743,265.499996185303" />
+        <NodeLayout
+          Size="158.666666666667,42"
+          Id="Package\Pulling Pricing Data From Excel\Conditional Split"
+          TopLeft="142.714282414743,183.499996185303" />
+        <NodeLayout
+          Size="173.333333333334,42"
+          Id="Package\Pulling Pricing Data From Excel\Pricing Dimensions"
+          TopLeft="139.0892826662,75.9999977350236" />
+        <EdgeLayout
+          Id="Package\Pulling Pricing Data From Excel.Paths[Excel Source Output]"
+          TopLeft="223.901782540472,117.999997735024">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,65.4999984502793"
+              Start="0,0"
+              End="0,57.9999984502793">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,57.9999984502793" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Pulling Pricing Data From Excel.Paths[Conditional Split Default Output]"
+          TopLeft="221.047615748076,225.499996185303">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,40"
+              Start="0,0"
+              End="0,32.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-70.61390625,10.4208984375,141.2278125,11.658203125"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Pulling Pricing Data From Excel\t_ssis_item_price_dimensions">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

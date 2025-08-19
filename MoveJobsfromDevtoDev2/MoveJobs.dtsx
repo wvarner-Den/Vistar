@@ -1,0 +1,229 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/9/2025 12:48:45 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="HQ-986RFW3TL"
+  DTS:CreatorName="PERFORMANCE\bvarner"
+  DTS:DTSID="{41BEF7A5-3792-4357-99F9-CC2EAF25A12B}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="MoveJobs"
+  DTS:PackageType="5"
+  DTS:VersionBuild="9"
+  DTS:VersionGUID="{976D6548-0469-4558-BC50-CA677BEA44B3}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[AZEVIHJMSQLWU02]"
+      DTS:CreationName="SMOServer"
+      DTS:DTSID="{CEAD140F-9B16-4B28-980B-5E689D3A94D2}"
+      DTS:ObjectName="AZEVIHJMSQLWU02">
+      <DTS:ObjectData>
+        <SMOServerConnectionManager
+          ConnectionString="SqlServerName=AZEVIHJMSQLWU02;UseWindowsAuthentication=True;UserName=;"
+          ConnectByProxy="False" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[AZVIHJMSQLWU01]"
+      DTS:CreationName="SMOServer"
+      DTS:DTSID="{6D78D62E-F2D3-4777-8ACC-1524E5E3245A}"
+      DTS:ObjectName="AZVIHJMSQLWU01">
+      <DTS:ObjectData>
+        <SMOServerConnectionManager
+          ConnectionString="SqlServerName=AZVIHJMSQLWU01;UseWindowsAuthentication=True;UserName=;"
+          ConnectByProxy="False" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[NewDev]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{5A8270DE-3C9C-43B7-89D5-A51564D4A159}"
+      DTS:ObjectName="NewDev">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=AZEVIHJMSQLWD02;Initial Catalog=AAD;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Package-{5A8270DE-3C9C-43B7-89D5-A51564D4A159}AZEVIHJMSQLWD02.AAD;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[NewProd]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{91FC3C51-0292-4A2B-B2F2-C063038CC5B8}"
+      DTS:ObjectName="NewProd">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=AZEVIHJMSQLWP03;Initial Catalog=AAD;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Package-{91FC3C51-0292-4A2B-B2F2-C063038CC5B8}AZEVIHJMSQLWP03.AAD;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[NewUAT]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{02A91EEE-03FC-4311-99DA-195E179EE353}"
+      DTS:ObjectName="NewUAT">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=AZEVIHJMSQLWU02;Initial Catalog=AAD;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Package-{02A91EEE-03FC-4311-99DA-195E179EE353}AZEVIHJMSQLWU02.AAD;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[OldDev]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{5DE393B0-578F-4B60-A557-0230DE73F8DC}"
+      DTS:ObjectName="OldDev">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=AZVIHJMSQLWD01;Initial Catalog=AAD;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package-{5DE393B0-578F-4B60-A557-0230DE73F8DC}AZVIHJMSQLWD01.AAD1;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[OldProd]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{5E51D9A2-397A-450B-A3BD-7F27CDAE1F41}"
+      DTS:ObjectName="OldProd">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=AZVIHJMSQLWP01;Initial Catalog=AAD;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Package-{5E51D9A2-397A-450B-A3BD-7F27CDAE1F41}AZVIHJMSQLWP01.AAD;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[OldUAT]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{515FAB4A-2C32-4897-B5F6-18F2CC36056C}"
+      DTS:ObjectName="OldUAT">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=AZVIHJMSQLWU01;Initial Catalog=AAD;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Package-{515FAB4A-2C32-4897-B5F6-18F2CC36056C}AZVIHJMSQLWU01.AAD;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Execute SQL Task"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{F68E33D8-1DC7-4D62-9515-40D1FA396723}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Execute SQL Task"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Transfer Jobs Task"
+      DTS:CreationName="Microsoft.TransferJobsTask"
+      DTS:Description="Transfer Jobs Task"
+      DTS:DTSID="{5C0D2CBE-784C-453D-990D-C89F537A79D2}"
+      DTS:ExecutableType="Microsoft.TransferJobsTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Transfer Jobs Task"
+      DTS:TaskContact="Transfer Jobs Task; Microsoft Corporation; SQL Server 2022; (c) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <TransferJobsTaskData
+          TransferAllJobs="True"
+          IfObjectExists="Skip"
+          SourceConnection="{6D78D62E-F2D3-4777-8ACC-1524E5E3245A}"
+          DestinationConnection="{CEAD140F-9B16-4B28-980B-5E689D3A94D2}" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Transfer Logins Task"
+      DTS:CreationName="Microsoft.TransferLoginsTask"
+      DTS:Description="Transfer Logins Task"
+      DTS:DTSID="{8E618C60-CCF1-4776-8788-822328944597}"
+      DTS:ExecutableType="Microsoft.TransferLoginsTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Transfer Logins Task"
+      DTS:TaskContact="Transfer Error Messages Task; Microsoft Corporation; SQL Server 2022; (c) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <TransferLoginsTaskData
+          LoginsToTransfer="AllLogins"
+          SourceConnection="{6D78D62E-F2D3-4777-8ACC-1524E5E3245A}"
+          DestinationConnection="{CEAD140F-9B16-4B28-980B-5E689D3A94D2}" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{750A13F9-9565-43ED-B0EF-EAB0E4DFDF33}"
+      DTS:From="Package\Transfer Logins Task"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Transfer Jobs Task" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="168,42"
+          Id="Package\Transfer Jobs Task"
+          TopLeft="291,214" />
+        <NodeLayout
+          Size="177,42"
+          Id="Package\Transfer Logins Task"
+          TopLeft="289,104" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="376.25,146">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,68"
+              Start="0,0"
+              End="0,60.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,60.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="163,42"
+          Id="Package\Execute SQL Task"
+          TopLeft="610,106" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

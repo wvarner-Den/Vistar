@@ -1,0 +1,67 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\bvarner\\source\\repos\\SSIS\\MoveJobsfromDevtoDev2\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{725BB21F-32E7-4656-A45E-F8A1AA8D3B32}|MoveJobsfromDevtoDev2.dtproj|C:\\Users\\bvarner\\source\\repos\\SSIS\\MoveJobsfromDevtoDev2\\MoveJobs.dtsx||{CC84AFBD-DA02-46F4-8623-9F07E5569EDB}|Design",
+      "RelativeMoniker": "D:0:0:{725BB21F-32E7-4656-A45E-F8A1AA8D3B32}|MoveJobsfromDevtoDev2.dtproj|solutionrelative:MoveJobs.dtsx||{CC84AFBD-DA02-46F4-8623-9F07E5569EDB}|Design"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{725BB21F-32E7-4656-A45E-F8A1AA8D3B32}|MoveJobsfromDevtoDev2.dtproj|C:\\Users\\bvarner\\source\\repos\\SSIS\\MoveJobsfromDevtoDev2\\Project.params||{CC84AFBD-DA02-46F4-8623-9F07E5569EDB}|Design",
+      "RelativeMoniker": "D:0:0:{725BB21F-32E7-4656-A45E-F8A1AA8D3B32}|MoveJobsfromDevtoDev2.dtproj|solutionrelative:Project.params||{CC84AFBD-DA02-46F4-8623-9F07E5569EDB}|Design"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 324,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{f4e46f1e-cf83-40aa-b568-a627394bc994}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Project.params [Design]",
+              "DocumentMoniker": "C:\\Users\\bvarner\\source\\repos\\SSIS\\MoveJobsfromDevtoDev2\\Project.params",
+              "RelativeDocumentMoniker": "Project.params",
+              "ToolTip": "C:\\Users\\bvarner\\source\\repos\\SSIS\\MoveJobsfromDevtoDev2\\Project.params [Design]",
+              "RelativeToolTip": "Project.params [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-04-09T19:40:35.686Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MoveJobs.dtsx [Design]",
+              "DocumentMoniker": "C:\\Users\\bvarner\\source\\repos\\SSIS\\MoveJobsfromDevtoDev2\\MoveJobs.dtsx",
+              "RelativeDocumentMoniker": "MoveJobs.dtsx",
+              "ToolTip": "C:\\Users\\bvarner\\source\\repos\\SSIS\\MoveJobsfromDevtoDev2\\MoveJobs.dtsx [Design]",
+              "RelativeToolTip": "MoveJobs.dtsx [Design]",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFTSURBVDhPY2QAgqUbD/8H0bjAu49fGG7fvZ8\u002BqTFrFlQIAv7/h\u002BgDGfDv71\u002BcePKi7f9NPZP/59VPSwNrQAJMUJogaK0pZDh\u002B6uxMdEOINqC6pR9MgwwBM6CABUqDQcWCa1AWA0NHghac//k9G0NcZAiYvWj5GjANAxgu\u002BC2rAcYwAGJz6NkxZEe7QUVQAYYBrI9vgDEMwPhffkEFsAFCsfDp\u002B9//D98jYgOqDQwIBiLI5vc/GBjefP/PwMLGARVFABQDQIEGwyCArPnNdwaGf1iSG85ARNb8\u002BhsDwweQAb\u002BBAmgAZyAia371lYHh7MnrDI9/yzA4hhQwlM29/J/BeCbYPSjpABT3MJvf//jP8BZoK4j95TfE7SD5hy\u002B\u002BMFy5846hCyyCZMDUpbugLFxABq75zPU3UDGoAaDchp7C0AHI6TDNyAaAszNRAOpnFHA2nREAjMTvHMVXB8cAAAAASUVORK5CYII=",
+              "WhenOpened": "2025-04-09T18:48:46.708Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e5c86464-96be-4d7c-9a8b-abcb3bbf5f92}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
